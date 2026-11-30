@@ -1,6 +1,6 @@
 # PSCI 实验 Notebook
 
-日常使用 00～06，另有021原网络对照，共8本 Notebook 和一个 `config.json`。02 和 06 共用同目录 `clinical_association.py` 读取新增临床字段。训练参数写在各本前面的参数单元里，模型和结果保存为 PT、joblib、NPZ 和 CSV。
+日常使用 00～06，另有021原网络对照、022局部特征实验、023分序列实验，共10本 Notebook 和一个 `config.json`。02 和 06 共用同目录 `clinical_association.py` 读取新增临床字段；022、023已将所需定义写入各自Notebook。训练参数写在各本前面的参数单元里，模型和结果保存为 PT、joblib、NPZ 和 CSV。
 
 | Notebook | 作用 | 建议运行位置 |
 | --- | --- | --- |
@@ -8,6 +8,8 @@
 | 01 影像组学 | 二维特征提取、影像组学及临床融合对照 | 完整数据电脑，CPU 即可 |
 | 02 ResNet 分类 | 当前 ResNet50、临床对照、临床融合 | 算力机 |
 | 021 原 ResNet 对照 | 原网络结构、全主干训练、原网络临床融合 | 算力机 |
+| 022 病灶局部特征 | 全图与标注区域影像特征汇总，再与Clinical7融合 | 算力机 |
+| 023 分序列特征 | 共享ResNet分别编码三序列，再与Clinical7融合 | 算力机 |
 | 03 消融实验 | 三种单序列、去病灶、去注意力 | 算力机 |
 | 04 可解释性 | 折外病例的 Grad-CAM 与四层权重 | 算力机 |
 | 05 自动勾画 | 二维 U-Net、四层 Dice、自动 mask | 完整数据电脑，NVIDIA GPU |
@@ -22,7 +24,26 @@
 5. 训练完成后，使用更新后的04做解释；开发阶段方案确定后再用06进行时间测试。两本会按权重中的设置做输入标准化，不用另加一次处理。
 
 
-03和021保留此前的训练算法，本次没有增加实验组。它们的缓存读取已支持实际尺寸，但尚未同步02的最新训练策略和标准化。后续做当前02的消融时，需要先同步03，才能将差异归因于被移除的模块。021的内部选轮数流程与当前02也不同。
+03和021保留此前的训练算法，新增022、023时没有修改它们。它们的缓存读取已支持实际尺寸，但尚未同步02的最新训练策略和标准化。后续做当前02的消融时，需要先同步03，才能将差异归因于被移除的模块。021的内部选轮数流程与当前02也不同。
+
+## 022、023的Clinical7实验
+
+两本独立从当前02出发，不叠加两种改动。022在ResNet空间特征图上按三个标注区域加权汇总，再与全图特征融合；023让T1、T2、DWI分别经过同一个固定的ResNet，再融合序列特征。两者都保留原mask形态分支、四层注意力、256+64维分类输入，以及02的增强、损失、优化器、batch 16、完整30轮和最佳轮选择方法。
+
+将两本Notebook放到算力机上与02同级的位置，保留现有配置、缓存和清单，以及 `results/resnet` 中的 `development_metrics.csv`、`clinical_development_metrics.csv`、`clinical_development_oof.csv`、`clinical_models.joblib`。不需要重建缓存。重启内核后分别从上向下运行；默认 `RUN_TRAINING=True`、`RUN_CLINICAL=True`、`RESTART=True`，只覆盖各自实验目录。
+
+Clinical7对照直接复用02保存的模型和OOF。新融合模型仍使用02的七项临床变量和逻辑回归流程；其阈值固定为02已保存的ResNet_Clinical7阈值，纯影像阈值也读取02原值，两本均不重新计算Youden。两次运行之间不要更换02结果或患者清单。每本末尾的 `development_comparison.csv` 同表比较Clinical7、02融合和本实验融合的FN、FP及纠正/新增错误人数。
+
+时间测试默认关闭。方案确定后，在各自参数单元设置 `RUN_TRAINING=False`、`RUN_CLINICAL=False`、`RUN_VALIDATION=True`，运行本Notebook导出对应网络的 `validation_predictions.csv`。在06的 `EXTRA_PREDICTION_FILES` 中加入两个文件路径即可统一比较：
+
+```python
+EXTRA_PREDICTION_FILES = [
+    RESULTS / "resnet_roi_clinical7" / "validation_predictions.csv",
+    RESULTS / "resnet_sequences_clinical7" / "validation_predictions.csv",
+]
+```
+
+新网络的PT由各自Notebook加载，06通过已有CSV入口接收预测；不要把新权重交给04/06目前的原网络加载器。022、023的编写仅经过静态核查，训练效果和实际显存需在算力机确认。
 
 ## 文件放在哪里
 
@@ -30,6 +51,8 @@
 results/
   resnet/         model.pt、clinical_models.joblib、五折权重、开发集预测
   resnet_original/ 021的原网络权重、临床融合、开发指标和逐轮训练记录
+  resnet_roi_clinical7/ 022的局部特征网络、Clinical7融合和比较结果
+  resnet_sequences_clinical7/ 023的分序列网络、Clinical7融合和比较结果
   ablation/       t1、t2、dwi、no_mask、no_attention 各自一个文件夹
   radiomics/      features.csv、models.joblib、开发集指标
   segmentation/  五折权重、validation_masks.npz、validation_dice.csv
@@ -55,7 +78,7 @@ results/
 
 ## 更新代码与依赖
 
-更新时替换现有Notebook，保留同级 `config.json`，确认它指向重建后的缓存即可。日常仍使用这8本Notebook和一个配置文件。旧版代码位于项目旁的 `1117_旧文件_20261120`。
+更新时替换对应Notebook，保留同级 `config.json`，确认它指向重建后的缓存即可。新增的022、023放到同一目录，仍共用一个配置文件。旧版代码位于项目旁的 `1117_旧文件_20261120`。
 
 当前网络的权重格式与旧版不同，不能直接把旧 PT 文件改名使用。旧实验的测试预测可以作为 CSV 加入 06；需要哪些列，06 里有说明。新网络和新的 U-Net 需要各自训练。
 
