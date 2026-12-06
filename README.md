@@ -66,7 +66,7 @@ results/
   reports/        06 生成的预测、指标和图
 ```
 
-01 在本地完成后，复制 `radiomics/features.csv` 和 `radiomics/models.joblib` 到算力机同名目录。05 在本地完成测试预测后，复制 `segmentation/validation_masks.npz` 和 `segmentation/validation_dice.csv`。06 直接读取这些文件，不检查电脑、版本编号或文件哈希。复制整个对应文件夹也可以。
+在保存 01 模型时的 scikit-learn 环境中，使用与 06 相同的患者清单及配套的 `features.csv` 和 `models.joblib`，运行 `python export_radiomics_validation.py`。将导出的 `results/radiomics/validation_predictions.csv` 放到算力机的同名目录。06 默认把两组影像组学预测纳入 `results/reports/clinical7_radiomics_comparison/`，沿用已保存阈值。复查完整实验时，可在 06 设 `FOCUSED_COMPARISON=False`。如需自动 mask 对照，使用 05 导出的 `segmentation/validation_masks.npz` 和 `segmentation/validation_dice.csv`。
 
 02 的临床结果仍写在 `results/resnet`。启用影像重训时，若覆盖旧模型期间中断，保持 `RESTART=True` 重跑，避免混入旧折结果。03默认复用已完成的折。05每轮保存，可从上一轮继续。
 
