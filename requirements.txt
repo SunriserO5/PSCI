@@ -1,0 +1,15 @@
+# 02、025、026 分类与 Clinical7 融合及 06 时间验证。目标环境为 Linux、Python 3.12、CUDA 12.8。
+# 在算力机的 Notebook 内核环境中安装：python -m pip install -r requirements.txt
+# 读取 02 的 clinical_models.joblib 时，scikit-learn 应与生成该文件的环境一致。
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+numpy==2.5.1
+pandas==3.0.3
+scipy==1.18.0
+scikit-learn==1.9.0
+joblib>=1.4.0
+openpyxl==3.1.5
+matplotlib==3.11.1
+ipykernel
