@@ -1,0 +1,47 @@
+﻿batch,stage,model,n,auc,accuracy,fn,fp,sensitivity,specificity,brier,threshold,mean_fold_auc,std_fold_auc,auc_ci_lower,auc_ci_upper,evidence,source
+legacy206,random_cv,ResNet50,206,0.7295,,,,,,,,,,,,历史文档,docs/ResNet50_DenseNet121_对比结果.md
+legacy206,random_cv,DenseNet121,206,0.6746,,,,,,,,,,,,历史文档,docs/ResNet50_DenseNet121_对比结果.md
+legacy206,random_cv,ResNet50_Clinical5,206,0.7705,,,,,,,,,,,,历史文档,docs/ResNet50_DenseNet121_对比结果.md
+legacy206,random_cv,DenseNet121_Clinical5,206,0.7736,,,,,,,,,,,,历史文档,docs/ResNet50_DenseNet121_对比结果.md
+legacy145,development,ResNet50,145,0.676,,,,,,,,,,,,历史文档,docs/时间验证结果记录.md
+legacy145,temporal,ResNet50,61,0.6406,,,,,,,,,,,,历史文档,docs/时间验证结果记录.md
+legacy145,development,Clinical5,145,0.7749,,,,,,,,,,,,历史文档,docs/时间验证结果记录.md
+legacy145,temporal,Clinical5,61,0.7425,,,,,,,,,,,,历史文档,docs/时间验证结果记录.md
+legacy145,development,ResNet50_Clinical5,145,0.7514,,,,,,,,,,,,历史文档,docs/时间验证结果记录.md
+legacy145,temporal,ResNet50_Clinical5,61,0.7511,,,,,,,,,,,,历史文档,docs/时间验证结果记录.md
+legacy145_early,development,ResNet_Clinical5,145,0.808835,0.758621,14,21,,,,,,,,,历史文档,1117/02_ResNet分类.ipynb
+legacy145_warmup,development,ResNet_Clinical5,145,0.774498,0.724138,23,17,,,,,,,,,历史文档,1117/02_ResNet分类.ipynb
+legacy145_fixed_earlystop,development,ResNet_Clinical5,145,0.757137,0.731034,31,8,,,,,,,,,历史文档,1117/02_ResNet分类.ipynb
+legacy145_fixed224,development,ResNet_Clinical5,145,0.793981,0.731034,31,8,,,,,,,,,历史文档,1117/02_ResNet分类.ipynb
+legacy145_native_normalized,development,ResNet_Clinical5,145,0.803241,0.751724,18,18,,,,,,,,,历史文档,1117/02_ResNet分类.ipynb
+result1220,development,Clinical5,139,0.7689873417721519,0.7553956834532374,7,27,0.9113924050632911,0.55,0.21503728131440122,0.47986566163169053,0.8114481066319301,0.03164062860579593,,,指标表,result1220/resnet_clinical_development_metrics.csv
+result1220,development,ResNet_Clinical5,139,0.8419831223628693,0.8057553956834532,20,7,0.7468354430379747,0.8833333333333333,0.2210859615864829,0.5159125660298665,0.8714427647515883,0.050945679422703255,,,指标表,result1220/resnet_clinical_development_metrics.csv
+result1220,development,Clinical7,139,0.8436708860759493,0.7697841726618705,25,7,0.6835443037974683,0.8833333333333333,0.19973007240309187,0.5335983501690006,0.8632971399515517,0.013553580884321795,,,指标表,result1220/resnet_clinical_development_metrics.csv
+result1220,development,ResNet_Clinical7,139,0.8443037974683545,0.8057553956834532,20,7,0.7468354430379747,0.8833333333333333,0.17839018390704012,0.5434411088455366,0.8801038381553088,0.026280540260055964,,,指标表,result1220/resnet_clinical_development_metrics.csv
+result1220,development,ResNetROI_Clinical7,139,0.841139240506329,0.7266187050359713,30,8,0.620253164556962,0.8666666666666667,0.19072780268568576,0.5434411088455366,0.8832326660267837,0.03995319688819014,,,指标表,result1220/resnet_roi_clinical7_clinical_development_metrics.csv
+result1220,development,ResNetSequences_Clinical7,139,0.8443037974683544,0.7050359712230215,34,7,0.569620253164557,0.8833333333333333,0.19632504011840923,0.5434411088455366,0.8866060491795785,0.021555196641103766,,,指标表,result1220/resnet_sequences_clinical7_clinical_development_metrics.csv
+result1220,development,ResNet50MeanPool_Clinical7,139,0.8567510548523206,0.7410071942446043,30,6,0.620253164556962,0.9,0.18338559675060984,0.5434411088455366,0.8778976415741122,0.021367651514144128,,,指标表,result1220/resnet50_mean_pool_clinical7_clinical_development_metrics.csv
+result1220,development,ResNetROISequences_Clinical7,139,0.8394514767932489,0.6834532374100719,37,7,0.5316455696202531,0.8833333333333333,0.20034047422320342,0.5434411088455366,0.8738740630284749,0.016842558529385904,,,指标表,result1220/resnet_roi_sequences_clinical7clinical_development_metrics.csv
+result1220,temporal,Clinical7,61,0.7650862068965517,0.6885245901639344,15,4,0.4827586206896552,0.875,0.23170195091846618,0.5335983501690006,,,0.6428986873341712,0.8761255376192623,逐例复核,result1220/validation_metrics (1).csv
+result1220,temporal,ResNet_Clinical7,61,0.7661637931034483,0.7213114754098361,11,6,0.6206896551724138,0.8125,0.22701529813330448,0.5434411088455366,,,0.6395953453873713,0.8813186813186813,逐例复核,result1220/validation_metrics (1).csv
+result1220,temporal,ResNet50MeanPool_Clinical7,61,0.7650862068965517,0.7049180327868853,10,8,0.6551724137931034,0.75,0.22655103777179625,0.5434411088455366,,,0.6357331138688898,0.8742406493325917,逐例复核,result1220/validation_metrics (1).csv
+result1220,temporal,Radiomics,61,0.7855603448275862,0.6721311475409836,4,16,0.8620689655172413,0.5,0.21821485828526518,0.4715579992266934,,,0.6731182795698925,0.8901966890867753,逐例复核,result1220/validation_metrics (1).csv
+result1220,temporal,Radiomics_Clinical5,61,0.7963362068965518,0.6721311475409836,7,13,0.7586206896551724,0.59375,0.20208156184684975,0.5782228575023654,,,0.6731006674082314,0.8997821937683119,逐例复核,result1220/validation_metrics (1).csv
+027_pca8,development,ResNet,139,0.796414,0.741007,31,5,0.607595,0.916667,0.188876,0.668123,0.855219,0.058654,,,截图转录,本次对话 027 development
+027_pca8,development,ResNetPCA8,139,0.80443,0.633094,47,4,0.405063,0.933333,0.186764,0.668123,0.853915,0.033217,,,截图转录,本次对话 027 development
+027_pca8,development,SameFoldProb_Clinical5,139,0.857173,0.827338,18,6,0.772152,0.9,0.191778,0.515913,0.881084,0.040494,,,截图转录,本次对话 027 development
+027_pca8,development,ResNetPCA8_Clinical5,139,0.848945,0.784173,22,8,0.721519,0.866667,0.188627,0.515913,0.870441,0.037711,,,截图转录,本次对话 027 development
+027_pca8,development,SameFoldProb_Clinical7,139,0.850422,0.705036,36,5,0.544304,0.916667,0.198649,0.543441,0.886687,0.025465,,,截图转录,本次对话 027 development
+027_pca8,development,ResNetPCA8_Clinical7,139,0.85865,0.683453,40,4,0.493671,0.933333,0.212333,0.543441,0.886463,0.027699,,,截图转录,本次对话 027 development
+027_pca8,temporal,ResNetPCA8,61,0.685345,0.52459,29,0,0.0,1.0,0.242425,0.668123,,,,,截图转录,本次对话 027 temporal
+027_pca8,temporal,SameFoldProb_Clinical5,61,0.768319,0.639344,10,12,0.655172,0.625,0.230603,0.515913,,,,,截图转录,本次对话 027 temporal
+027_pca8,temporal,ResNetPCA8_Clinical5,61,0.755388,0.655738,7,14,0.758621,0.5625,0.21437,0.515913,,,,,截图转录,本次对话 027 temporal
+027_pca8,temporal,SameFoldProb_Clinical7,61,0.767241,0.721311,10,7,0.655172,0.78125,0.226516,0.543441,,,,,截图转录,本次对话 027 temporal
+027_pca8,temporal,ResNetPCA8_Clinical7,61,0.759698,0.704918,10,8,0.655172,0.75,0.227144,0.543441,,,,,截图转录,本次对话 027 temporal
+earlier139,development,Clinical7,139,0.7778,0.76259,19,14,,,,,,,,,早期记录未复核,旧批次讨论记录，025 和 026 来自早期截图
+earlier139,development,ResNet_Clinical7,139,0.7939,0.755396,16,18,,,,,,,,,早期记录未复核,旧批次讨论记录，025 和 026 来自早期截图
+earlier139,development,ResNetROI_Clinical7,139,0.7834,0.748201,18,17,,,,,,,,,早期记录未复核,旧批次讨论记录，025 和 026 来自早期截图
+earlier139,development,ResNetSequences_Clinical7,139,0.7907,0.741007,18,18,,,,,,,,,早期记录未复核,旧批次讨论记录，025 和 026 来自早期截图
+earlier139,development,ResNetROISequences_Clinical7,139,0.7751,0.748201,17,18,,,,,,,,,早期记录未复核,旧批次讨论记录，025 和 026 来自早期截图
+earlier139,development,ResNet50MeanPool_Clinical7,139,0.8108,0.755396,17,17,,,,,,,,,早期记录未复核,旧批次讨论记录，025 和 026 来自早期截图
+earlier139,development,ResNet18MeanPool_Clinical7,139,0.8074,0.741007,17,19,,,,,,,,,早期记录未复核,旧批次讨论记录，025 和 026 来自早期截图

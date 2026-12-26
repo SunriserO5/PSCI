@@ -1,0 +1,12 @@
+# Python 3.12，运行 00、01 和 05 的数据管理端
+numpy
+pandas
+scipy
+scikit-learn
+joblib
+openpyxl
+nibabel
+matplotlib
+ipykernel
+scikit-image
+mirp==2.5.0

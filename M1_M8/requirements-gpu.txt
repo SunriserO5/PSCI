@@ -1,0 +1,13 @@
+# M1–M8 02～04 算力端，沿用现有 1117 的版本清单
+--extra-index-url https://download.pytorch.org/whl/cu128
+
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+numpy==2.5.1
+pandas==3.0.3
+scipy==1.18.0
+scikit-learn==1.9.0
+joblib>=1.4.0
+openpyxl==3.1.5
+matplotlib==3.11.1
+ipykernel

@@ -1,0 +1,38 @@
+{
+  "run": "study01",
+  "home": {
+    "patients_root": "E:\\pcsi_data",
+    "excel": "../moca.xlsx",
+    "sheet": "Sheet1",
+    "expected": 200
+  },
+  "external": {
+    "patients_root": "/Volumes/Untitled/外部验证集/data_test",
+    "excel": "/Volumes/Untitled/外部验证集/副本附院最新.xlsx",
+    "sheet": "Sheet1",
+    "expected": 38
+  },
+  "protocol": {
+    "seed": 20260922,
+    "size": 512,
+    "spacing_mm": 0.5,
+    "epochs": 30,
+    "batch_size": 16,
+    "lr": 0.0005,
+    "cutoff": 22,
+    "C": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1
+    ],
+    "percentile": [
+      5,
+      10,
+      20
+    ],
+    "bootstrap": 5000
+  }
+}

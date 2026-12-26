@@ -1,0 +1,12 @@
+outputs/
+local.json
+*.xlsx
+*.pt
+*.joblib
+*.npz
+*.npy
+*.csv
+*.nii*
+*.dcm
+__pycache__/
+.ipynb_checkpoints/
