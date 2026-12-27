@@ -26,7 +26,8 @@
 }
 ```
 
-- **本院表版本**　优先验证文件内容是否与已回查的 Git 版本一致。若配置指向旧表，00 尝试只读加载本地 Git 中的 `b9b4816:moca.xlsx`。无 Git 的数据端需准备该版本原文件。程序不会覆盖旧表。原始 206 行与实际入组人数有差额，核实清单后再改变 expected。不要为满足人数要求删病例。
+- **本院表版本**　默认读取 `../moca_fix.xlsx`，校验内容与已回查的 Git 版本一致。若配置指向旧表，00 尝试只读加载本地 Git 中的 `b9b4816:moca.xlsx`。无 Git 的数据端需准备该版本原文件。程序不会覆盖旧表。
+- **病例匹配**　各院按影像号取表格和病例目录的交集。只有文件夹的病例计入缺表格记录。只有表格记录、或缺少「配准图像」子目录的病例计入缺文件夹。00 显示两项缺失数及实际纳入数，跳过未配对病例后继续。后续按实际名单分折和读取缓存，无须配置固定人数。若全院无配对病例或本院无法分层五折，程序会提示原因。已配对病例的影像与标注完整性检查仍然保留。
 - **数据端**　Python 3.12、numpy、pandas、scipy、scikit-learn、joblib、openpyxl、nibabel、matplotlib、ipykernel。01 另用与旧版一致的 MIRP 2.5.0 和 scikit-image。两院用同一环境提取。05 使用 scikit-learn 计算指标，不依赖 torch 或 MIRP。
 - **算力端**　沿用 [1117 分类环境](requirements-gpu.txt)，与[数据端清单](requirements-data.txt)分开管理。02 使用 torchvision 的 ResNet50 IMAGENET1K_V1，离线时需先备好权重缓存。04 使用本轮保存的完整权重。03 不需要导入 torch 或 MIRP。训练前可在算力机的本目录运行 `python check_protocol.py`，使用合成数据检查分折、标签隔离、拟合及重采样，无患者输入。
 - **分机传递**　两端保留相同代码、config 和 run。数据端只向授权算力端传递 `outputs/<run>/inputs/`。训练可先传 home 子目录，外院 external 留到 04 前再传。算力端在 04 后传回同一 run 下的 `development/lock.json` 和 `blind/`。保留管理端原始 inputs 和 private，**不要传出 private、原始 Excel、映射表、原始病例目录**。缓存仍含医疗信息，只能在获授权环境使用，勿上传公开仓库。共享 Notebook 前清除执行输出。

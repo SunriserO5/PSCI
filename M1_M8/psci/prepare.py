@@ -71,7 +71,6 @@ def directories(site):
         key = m.group(1)
         require(key not in found, f"{site} 的目录编号重复")
         found[key] = folder / "配准图像"
-    require(found, f"{site} 未找到符合规则的患者目录")
     return found
 
 
@@ -79,19 +78,22 @@ def inventory(site):
     require(site in ("home", "external"), "未知中心")
     folders = directories(site)
     df = read_table(site)
-    missing = ~df.number.isin(folders)
+    # 先取交集，缺少表格记录、病例目录或配准子目录的病例不参与分折和缓存。
+    numbers = set(df.number)
+    extra = sorted(folders.keys() - numbers)
+    folders = {key: path for key, path in folders.items() if key in numbers and path.is_dir()}
+    matched = df.number.isin(folders)
     private = PRIVATE / site
     private.mkdir(parents=True, exist_ok=True)
     audit = df[["sheet_row", "number"]].copy()
-    audit["status"] = np.where(missing, "missing_folder", "matched")
-    extra = sorted(set(folders) - set(df.number))
+    audit["status"] = np.where(matched, "matched", "missing_folder")
     if extra:
         audit = pd.concat([audit, pd.DataFrame({"number": extra, "status": "missing_table"})])
     audit.to_csv(private / "inventory.csv", index=False)
-    print(site, audit.status.value_counts().to_dict())
-    require(not extra, "有病例目录未匹配到表格，请查 private 中的 inventory.csv")
-    df = df.loc[~missing].sort_values("number").reset_index(drop=True)
-    require(len(df) == CFG[site]["expected"], f"{site} 匹配 {len(df)} 例，核对清单后再确定 expected")
+    print(f"{'本院' if site == 'home' else '外院'}　缺表格记录 {len(extra)} 例，"
+          f"缺文件夹 {(~matched).sum()} 例，纳入 {len(folders)} 例")
+    df = df.loc[matched].sort_values("number").reset_index(drop=True)
+    require(not df.empty, f"{site} 没有可用的配对病例，请核对表格与目录路径")
     df["site"] = site
     prefix = "H" if site == "home" else "E"
     df["id"] = [f"{prefix}{i:04d}" for i in range(1, len(df) + 1)]

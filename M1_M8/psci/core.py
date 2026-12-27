@@ -92,7 +92,7 @@ def cohort(site, arrays=False):
     common = ["id", "site", *C7]
     allowed = common + (["label", "fold"] if site == "home" else [])
     require(list(df.columns) == allowed and df.site.eq(site).all(), "清单内容或中心错误")
-    require(len(df) == CFG[site]["expected"] and df.id.is_unique and
+    require(not df.empty and df.id.is_unique and
             df.id.tolist() == manifest["ids"], "患者数、编号或顺序异常")
     if site == "home":
         require(manifest["label_source"] == HOME_SHA and manifest["cutoff"] == P["cutoff"]
