@@ -3,12 +3,14 @@
   "home": {
     "patients_root": "E:\\pcsi_data",
     "excel": "../moca_fix.xlsx",
-    "sheet": "Sheet1"
+    "sheet": "Sheet1",
+    "expected": 200
   },
   "external": {
-    "patients_root": "/Volumes/Untitled/外部验证集/data_test",
-    "excel": "/Volumes/Untitled/外部验证集/副本附院最新.xlsx",
-    "sheet": "Sheet1"
+    "patients_root": "E:\\pcsi_data_test",
+    "excel": "E:\\test_moca.xlsx",
+    "sheet": "Sheet1",
+    "expected": 38
   },
   "protocol": {
     "seed": 20260922,
