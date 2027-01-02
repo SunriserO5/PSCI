@@ -1,4 +1,4 @@
-# M1–M8 02～04 算力端，沿用现有 1117 的版本清单
+# study02 的 02～05 及 06 预测部分，沿用原 study01 算力环境
 --extra-index-url https://download.pytorch.org/whl/cu128
 
 torch==2.11.0+cu128

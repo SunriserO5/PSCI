@@ -125,7 +125,7 @@ def report(df, probabilities, area, folder):
              ("full_C5_mean", "mask_C5_mean"), ("MRI_C5_nested", "M1"), ("M5", "MRI_C5_nested")]
     diffs = []
     for a, b in pairs:
-        if a not in summary.index:
+        if a not in summary.index or b not in summary.index:
             continue
         delta = summary.loc[a] - summary.loc[b]
         diffs.append(dict(model=a, reference=b, **{"delta_" + k: delta[k] for k in

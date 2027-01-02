@@ -1,5 +1,6 @@
 """算力端独立运行的 08 合成检查。只用合成数组和内存缓冲，不读取任何研究数据。"""
 from io import BytesIO
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -17,7 +18,7 @@ from psci.core import ALL, C7, P
 from psci.folds import rows, scopes
 from psci.network import init_heads, set_seed
 from psci.outer import device
-from psci.study08 import area_bank, mask_areas, stacked, verify_lines
+from psci.study08 import area_bank, mask_areas, report, stacked, verify_lines
 
 
 def check_reuse():
@@ -35,6 +36,26 @@ def check_reuse():
         ensure_controls(None, None, None, True)
         mask.assert_not_called()
         mri.assert_not_called()
+
+
+def check_report_modes():
+    # MRI_C5_nested 在两条可选配对中分别位于左侧、右侧。
+    df = pd.DataFrame({"id": [f"H{i:04d}" for i in range(10)],
+                       "fold": np.repeat(np.arange(1, 6), 2), "label": [0, 1] * 5})
+    names = ("M1", "M3", "M5", "mask_only", "no_mask", "area_C5",
+             "MRI_C5_mean", "full_C5_mean", "mask_C5_mean")
+    p = {name: np.tile([.2, .8], 5) for name in names}
+    optional = {("MRI_C5_nested", "M1"), ("M5", "MRI_C5_nested")}
+    with patch.object(pd.DataFrame, "to_csv"):
+        _, default = report(df, p, np.arange(10), Path("."))
+        p["MRI_C5_nested"] = np.tile([.8, .2], 5)
+        _, nested = report(df, p, np.arange(10), Path("."))
+    base = set(zip(default.model, default.reference))
+    assert len(default) == len(base) == 10 and not base.intersection(optional)
+    assert ("M5", "area_C5") in base and ("MRI_C5_mean", "M1") in base
+    assert len(nested) == 12 and set(zip(nested.model, nested.reference)) == base | optional
+    assert nested.loc[nested.model == "MRI_C5_nested", "delta_auc"].item() == -1.
+    assert nested.loc[nested.reference == "MRI_C5_nested", "delta_auc"].item() == 1.
 
 
 def check_nested():
@@ -116,6 +137,7 @@ def check_maps():
 
 
 if __name__ == "__main__":
+    check_report_modes()
     check_reuse()
     check_nested()
     check_maps()

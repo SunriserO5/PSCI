@@ -1,4 +1,4 @@
-# Python 3.12，运行 00、01 和 05 的数据管理端
+# Python 3.12，运行 00、01 和 06 评分部分的数据管理端
 numpy
 pandas
 scipy
