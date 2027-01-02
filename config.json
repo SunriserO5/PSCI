@@ -1,20 +1,38 @@
 {
-  "excel_path": "moca.xlsx",
-  "patients_root": "E:\\pcsi_data",
-  "sheet_name": "Sheet1",
-  "cache_path": "outputs/resnet_baseline_001/data/resnet50_manual_cache.npz",
-  "cohort_path": "outputs/resnet_baseline_001/data/cohort.csv",
-  "results_dir": "results",
-  "test_split_date": "2026-06-10",
-  "columns": {
-    "mr": "影像号",
-    "moca": "MOCA",
-    "max_layer": "脑室体素最大层",
-    "check_time": "检查时间",
-    "age": "年龄",
-    "education": "受教育年限",
-    "nihss": "NIHSS",
-    "hcy": "同型半胱氨酸μmol/L",
-    "ua": "尿酸μmol/L"
+  "run": "study01",
+  "home": {
+    "patients_root": "E:\\pcsi_data",
+    "excel": "moca_fix.xlsx",
+    "sheet": "Sheet1",
+    "expected": 200
+  },
+  "external": {
+    "patients_root": "E:\\pcsi_data_test",
+    "excel": "E:\\test_moca.xlsx",
+    "sheet": "Sheet1",
+    "expected": 38
+  },
+  "protocol": {
+    "seed": 20260922,
+    "size": 512,
+    "spacing_mm": 0.5,
+    "epochs": 30,
+    "batch_size": 16,
+    "lr": 0.0005,
+    "cutoff": 22,
+    "C": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1
+    ],
+    "percentile": [
+      5,
+      10,
+      20
+    ],
+    "bootstrap": 5000
   }
 }

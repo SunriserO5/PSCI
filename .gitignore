@@ -4,3 +4,13 @@ upload_packages/
 results/
 .ipynb_checkpoints/
 __pycache__/
+local.json
+*.xlsx
+*.pt
+*.joblib
+*.npz
+*.npy
+*.csv
+*.nii*
+*.dcm
+.DS_Store
